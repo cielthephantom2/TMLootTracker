@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <Version>0.5.3</Version>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <NoWarn>1701;1702; 1591</NoWarn>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PlatformTarget>x64</PlatformTarget>
+    <GameHelperDir Condition="'$(GameHelperDir)' == ''">D:\autoplay\Wow\Wow</GameHelperDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <HostAssembly Include="GameHelper;GameOffsets;ImGui.NET;Newtonsoft.Json;ClickableTransparentOverlay;Coroutine;SkiaSharp" />
+    <Reference Include="@(HostAssembly->'$(GameHelperDir)\%(Identity).dll')">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- UI icons (64x64 PNG) loaded at runtime from the deployed icons\ folder. -->
+    <None Update="icons\**\*.png" CopyToOutputDirectory="PreserveNewest" />
+    <!-- BaseType names and art paths by metadata path (ItemBases.cs). -->
+    <None Update="itemBases.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- UI localization dictionaries (<lang-code>.json), read via GameHelper's PluginLocalization. -->
+    <None Include="Localization\*.json" CopyToOutputDirectory="PreserveNewest" Link="Localization\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>
