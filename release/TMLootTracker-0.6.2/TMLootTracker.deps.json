@@ -6,7 +6,7 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "TMLootTracker/0.5.3": {
+      "TMLootTracker/0.6.2": {
         "runtime": {
           "TMLootTracker.dll": {}
         }
@@ -14,7 +14,7 @@
     }
   },
   "libraries": {
-    "TMLootTracker/0.5.3": {
+    "TMLootTracker/0.6.2": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
