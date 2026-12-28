@@ -1,0 +1,6 @@
+{
+  "name": "TMLootTracker",
+  "version": "0.8.0",
+  "repository": "https://github.com/cielthephantom2/TMLootTracker",
+  "description": "Map time, kills, tracked currency and its divine value per map and per session."
+}
